@@ -7,21 +7,21 @@ export const profile = {
   lastName: 'Yong',
   tagline: 'Aspiring Embedded Systems Engineer',
   // Used for the link preview (og:description) in index.html.
-  shortDescription: 'Aspiring Embedded Systems Engineer — CS + EE student at Georgia Tech',
+  shortDescription: 'Aspiring Embedded Systems Engineer — Computer Science student at Georgia Tech',
   heroIntro:
-    "I'm a Computer Science + Electrical Engineering student at Georgia Tech with a simple goal of building embedded systems from the ground up, for the rest of my life. I love the whole loop of firmware in C, designing the PCB in KiCad, wiring, testing, and 3D printing the enclosure that holds it all. Seeing what I built come to life in the physical world is everything.",
+    "I'm a Computer Science student at Georgia Tech with a simple goal of building embedded systems from the ground up, for the rest of my life. I love the whole loop of firmware in C, designing the PCB in KiCad, wiring, testing, and 3D printing the enclosure that holds it all. Seeing what I built come to life in the physical world is everything.",
   photo: '/assets/IMG_1927.jpeg',
 }
 
 export const about = {
   paragraphs: [
     "I am a Computer Science major who spent my early years of college building full stack web applications from React front ends to serverless backends using AWS tools. Then I moved into embedded systems, and that's where I found my passion.",
-    "I'm currently pursuing a dual B.S. in Computer Science and Electrical Engineering at Georgia Tech, with a minor in Robotics, and I spend most of my free time discovering new ideas with hardware.",
-    "What I love is the whole loop: put together a system on a breadboard, write the firmware, design the PCB, test the product, and 3D print an enclosure to finish it off. Taking a project from an idea in my head to a physical thing sitting on my desk is what I love about the world of Electrical Engineering. I like to see the things I create come to life and interact with people in the real world.",
+    "I'm currently pursuing a B.S. in Computer Science at Georgia Tech, with a minor in Robotics, and I spend most of my free time discovering new ideas with hardware.",
+    "What I love is the whole loop: put together a system on a breadboard, write the firmware, design the PCB, test the product, and 3D print an enclosure to finish it off. Taking a project from an idea in my head to a physical thing sitting on my desk is what I love about the world of embedded systems. I like to see the things I create come to life and interact with people in the real world.",
   ],
   glance: [
     { label: 'Name', value: 'Cyrus Yong' },
-    { label: 'Role', value: 'CS + EE Student' },
+    { label: 'Role', value: 'CS Student' },
     { label: 'Location', value: 'Atlanta, GA' },
     { label: 'Focus', value: 'Embedded / Firmware' },
     { label: 'Stack', value: 'Bare-metal C' },
@@ -35,8 +35,8 @@ export const skills = {
     'VHDL / FPGA', 'SPI / I2C / UART', 'PWM / GPIO / Timers',
     'KiCad (PCB)', 'Fusion 360', '3D Printing', 'Scope / Logic Analyzer',
   ],
-  languages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'VHDL', 'Assembly'],
-  softwareTools: ['FastAPI', 'ReactJS', 'LiteLLM', 'Git / Linux', 'AWS', 'Firebase'],
+  languages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'VHDL', 'Assembly'],
+  softwareTools: ['ROS 2', 'Docker', 'Kubernetes', 'NATS', 'Prometheus', 'Grafana', 'FastAPI', 'ReactJS', 'LiteLLM', 'OpenCV', 'Git / Linux', 'AWS', 'Firebase'],
 }
 
 export const interests = [
@@ -47,9 +47,9 @@ export const interests = [
 export const education = [
   {
     school: 'Georgia Institute of Technology',
-    dates: 'Aug 2024 – May 2028',
-    degree: 'B.S. Computer Science & B.S. Electrical Engineering · Minor: Robotics · GPA 3.5',
-    details: "EE: Robotics & Autonomous Systems, Circuit Technology · Dean's List F24 / S25",
+    dates: 'Aug 2024 – Dec 2027',
+    degree: 'B.S. Computer Science · Minor: Robotics · GPA 3.6',
+    details: "Dean's List F24 / S25",
   },
   {
     school: 'Georgia State University',
@@ -62,9 +62,11 @@ export const education = [
 export const experience = [
   {
     title: 'Software Engineering Intern — Georgia Tech Research Institute (GTRI)',
-    dates: 'Aug 2026 – Dec 2026',
+    dates: 'Aug 2026 – May 2027',
     org: 'Applied Systems Laboratory · Systems Integration Division',
     bullets: [
+      'Containerized every component of an existing hypersonic test suite with Docker, using a shared base image for common packages and logic, layered with per-component images that add only the dependencies each service needs.',
+      'Migrated the suite to Kubernetes using Services for inter-component networking and a StatefulSet for the NATS messaging layer; gathered metrics with Prometheus and displayed them in Grafana dashboards.',
       'Migrating legacy C++ code to FACE-compliant architecture, working in the transport services (TSS) layer that routes device-service data to the ports mission components subscribe to.',
       'Refactored message-handling code for a communication protocol, removing duplicated memcpy logic and passing messages directly to existing handlers to reduce redundancy.',
       'Mapped the data each FACE message requires and where it originates, tracking sources and dependencies to guide the migration.',
@@ -202,15 +204,15 @@ export const featuredProject = {
 
 export const moreProjects = [
   {
-    title: 'STM32 Vending Machine',
-    date: 'Jun 2026 – Present',
-    desc: 'FSM driven C firmware on an STM32 Nucleo F446RE. GPIO EXTI button navigation, payment logic, PWM servo gates, IR drop detection, OLED menu, and RTC timestamped logging to microSD card.',
-    tags: ['STM32', 'I2C / SPI', 'FatFS'],
+    title: 'Autonomous Delivery Robot',
+    date: 'Nov 2026 – Present',
+    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. Next: ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
+    tags: ['ROS 2', 'C++', 'KiCad'],
   },
   {
     title: 'STM32 Temp Data Logger',
-    date: 'Jun 2026 – Present',
-    desc: 'Bare metal C on STM32 sampling a BME280 (temp / humidity / pressure) over I2C a set interval, logging timestamped readings to a FAT32 microSD over SPI for analysis.',
+    date: 'Jun – Aug 2026',
+    desc: 'Bare metal C on STM32 sampling a BME280 (temp / humidity / pressure) over I2C at a set interval, logging timestamped readings to a FAT32 microSD over SPI for analysis.',
     tags: ['BME280', 'I2C', 'SPI / FatFS'],
   },
   {
