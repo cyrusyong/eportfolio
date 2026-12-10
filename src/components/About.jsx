@@ -1,3 +1,5 @@
+import { about } from "../data/career";
+
 function SectionCard({ number, title, children }) {
   return (
     <div
@@ -58,14 +60,7 @@ function SectionCard({ number, title, children }) {
   );
 }
 
-const glanceItems = [
-  { label: "Name", value: "Cyrus Yong" },
-  { label: "Role", value: "CS + EE Student" },
-  { label: "Location", value: "Atlanta, GA" },
-  { label: "Focus", value: "Embedded / Firmware" },
-  { label: "Stack", value: "Bare-metal C" },
-  { label: "Status", value: "Interning & Building", accent: true },
-];
+const glanceItems = about.glance;
 
 export default function About() {
   return (
@@ -74,47 +69,19 @@ export default function About() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "30px 46px" }}>
           {/* Body text */}
           <div style={{ flex: "2 1 360px", minWidth: 300 }}>
-            <p
-              style={{
-                margin: "0 0 15px",
-                fontSize: 18,
-                lineHeight: 1.68,
-                color: "#4a3b30",
-              }}
-            >
-              I am a Computer Science major who spent my early years of college
-              building full stack web applications from React front ends to
-              serverless backends using AWS tools. Then I moved into embedded
-              systems, and that's where I found my passion.
-            </p>
-            <p
-              style={{
-                margin: "0 0 15px",
-                fontSize: 18,
-                lineHeight: 1.68,
-                color: "#4a3b30",
-              }}
-            >
-              I'm currently pursuing a dual B.S. in Computer Science and
-              Electrical Engineering at Georgia Tech, with a minor in Robotics,
-              and I spend most of my free time discovering new ideas with hardware.
-            </p>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 18,
-                lineHeight: 1.68,
-                color: "#4a3b30",
-              }}
-            >
-              What I love is the whole loop: put together a system on a
-              breadboard, write the firmware, design the PCB, test the product,
-              and 3D print an enclosure to finish it off. Taking a project from
-              an idea in my head to a physical thing sitting on my desk is what
-              I love about the world of Electrical Engineering. I like to see
-              the things I create come to life and interact with people in the real
-              world.
-            </p>
+            {about.paragraphs.map((text, i) => (
+              <p
+                key={i}
+                style={{
+                  margin: i < about.paragraphs.length - 1 ? "0 0 15px" : 0,
+                  fontSize: 18,
+                  lineHeight: 1.68,
+                  color: "#4a3b30",
+                }}
+              >
+                {text}
+              </p>
+            ))}
           </div>
 
           {/* At a Glance */}
