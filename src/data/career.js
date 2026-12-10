@@ -252,6 +252,16 @@ export const roadmap = [
     desc: 'Learn RTOS concepts like tasks, scheduling, and synchronization and build a project using FreeRTOS.',
   },
   {
+    status: 'in-progress',
+    title: 'Robotics with ROS 2',
+    desc: 'Building an autonomous delivery robot in C++ on ROS 2, with custom messages and services, sensor-driven obstacle avoidance, motor control, and a custom PCB and enclosure.',
+  },
+  {
+    status: 'next',
+    title: 'Complete the Robotics Minor',
+    desc: 'Finish the Robotics minor at Georgia Tech and apply it to autonomous systems like perception, navigation, and control.',
+  },
+  {
     status: 'completed',
     title: 'Land an Embedded Internship',
     desc: 'Apply my skills on a real team to ship out firmware and learn the industry standard.',
