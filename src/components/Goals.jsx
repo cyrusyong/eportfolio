@@ -1,3 +1,5 @@
+import { roadmap } from '../data/career'
+
 function SectionCard({ number, title, children }) {
   return (
     <div style={{
@@ -25,64 +27,27 @@ function SectionCard({ number, title, children }) {
   )
 }
 
-const roadmap = [
-  {
-    badge: 'Completed',
-    badgeBg: '#6f8250',
-    badgeColor: '#fbf6ec',
-    border: '#e2d4ba',
-    bg: '#f5eddd',
-    title: 'Learn Core Peripherals',
-    desc: 'Learned the fundamentals in C: GPIO, ADC, DAC, DMA, Timers, Interrupts, and Watchdogs.',
+const statusStyles = {
+  completed: {
+    badge: 'Completed', badgeBg: '#6f8250', badgeColor: '#fbf6ec',
+    border: '#e2d4ba', bg: '#f5eddd',
   },
-  {
-    badge: 'In Progress',
-    badgeBg: '#a76f2b',
-    badgeColor: '#fbf6ec',
-    border: '#e6d3a8',
-    bg: '#f7edd4',
-    title: 'Master STM32 and Peripherals',
-    desc: 'Learn STM32 and C while brushing up on the core peripheral concepts.',
+  'in-progress': {
+    badge: 'In Progress', badgeBg: '#a76f2b', badgeColor: '#fbf6ec',
+    border: '#e6d3a8', bg: '#f7edd4',
   },
-  {
-    badge: 'In Progress',
-    badgeBg: '#a76f2b',
-    badgeColor: '#fbf6ec',
-    border: '#e6d3a8',
-    bg: '#f7edd4',
-    title: 'Communication Protocols',
-    desc: 'Dig into the protocols like SPI, I2C, UART. Explore additional protocols like WiFi, Bluetooth and CAN.',
+  next: {
+    badge: 'Next', outlined: true,
+    border: '#e2d4ba', bg: '#f5eddd',
   },
-  {
-    badge: 'Next',
-    outlined: true,
-    border: '#e2d4ba',
-    bg: '#f5eddd',
-    title: 'Real Time Operating Systems',
-    desc: 'Learn RTOS concepts like tasks, scheduling, and synchronization and build a project using FreeRTOS.',
+  goal: {
+    badge: 'Career Goal', badgeBg: 'var(--acc, #c05f2c)', badgeColor: '#fbf6ec',
+    border: 'var(--acc, #c05f2c)', borderWidth: '1.5px', bg: '#faefe4',
+    boxShadow: '0 3px 14px rgba(160,73,42,.1)', titleAccent: true,
   },
-  {
-    badge: 'Completed',
-    badgeBg: '#6f8250',
-    badgeColor: '#fbf6ec',
-    border: '#e2d4ba',
-    bg: '#f5eddd',
-    title: 'Land an Embedded Internship',
-    desc: 'Apply my skills on a real team to ship out firmware and learn the industry standard.',
-  },
-  {
-    badge: 'Career Goal',
-    badgeBg: 'var(--acc, #c05f2c)',
-    badgeColor: '#fbf6ec',
-    border: 'var(--acc, #c05f2c)',
-    borderWidth: '1.5px',
-    bg: '#faefe4',
-    boxShadow: '0 3px 14px rgba(160,73,42,.1)',
-    title: 'Embedded Systems Engineer',
-    titleAccent: true,
-    desc: 'The destination: a full time role designing and shipping embedded systems for a living.',
-  },
-]
+}
+
+const roadmapItems = roadmap.map(({ status, ...item }) => ({ ...statusStyles[status], ...item }))
 
 export default function Goals() {
   return (
@@ -96,7 +61,7 @@ export default function Goals() {
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {roadmap.map(({ badge, badgeBg, badgeColor, outlined, border, borderWidth, bg, boxShadow, title, titleAccent, desc }) => (
+          {roadmapItems.map(({ badge, badgeBg, badgeColor, outlined, border, borderWidth, bg, boxShadow, title, titleAccent, desc }) => (
             <div key={title} style={{
               display: 'flex', gap: 16, alignItems: 'flex-start',
               border: `${borderWidth || '1px'} solid ${border}`,

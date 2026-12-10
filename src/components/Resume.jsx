@@ -1,3 +1,5 @@
+import { resume } from '../data/career'
+
 export default function Resume() {
   return (
     <section id="resume" style={{ scrollMarginTop: 96, marginBottom: 40 }}>
@@ -18,8 +20,8 @@ export default function Resume() {
             Resume
           </span>
           <a
-            href="/assets/cyrus_resume_embedded_2027.pdf"
-            download="Cyrus-Yong-Resume.pdf"
+            href={resume.file}
+            download={resume.downloadName}
             style={{
               fontFamily: "'Nunito Sans', sans-serif", fontWeight: 800, fontSize: 14,
               color: '#fbf6ec', background: 'var(--acc, #c05f2c)',
@@ -34,7 +36,7 @@ export default function Resume() {
             overflow: 'hidden', background: '#ffffff',
           }}>
             <iframe
-              src="/assets/cyrus_resume_embedded_2027.pdf#toolbar=0&view=FitH"
+              src={`${resume.file}#toolbar=0&view=FitH`}
               title="Cyrus Yong Resume"
               style={{ width: '100%', height: 720, border: 0, display: 'block' }}
             />

@@ -1,3 +1,5 @@
+import { profile } from '../data/career'
+
 export default function Nav() {
   return (
     <nav style={{
@@ -15,7 +17,7 @@ export default function Nav() {
           width: 12, height: 12, background: 'var(--acc, #c05f2c)',
           borderRadius: 3, display: 'inline-block',
         }} />
-        Cyrus Yong
+        {profile.firstName} {profile.lastName}
       </a>
       <div style={{
         display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '2px 4px',

@@ -1,3 +1,5 @@
+import { profile } from '../data/career'
+
 function ImagePlaceholder({ label, style }) {
   return (
     <div style={{
@@ -33,14 +35,14 @@ export default function Hero() {
             fontSize: 'clamp(40px, 7vw, 68px)', lineHeight: 1.04,
             color: '#4a3b30', letterSpacing: '-.5px',
           }}>
-            Cyrus <span style={{ color: 'var(--acc, #c05f2c)' }}>Yong</span>
+            {profile.firstName} <span style={{ color: 'var(--acc, #c05f2c)' }}>{profile.lastName}</span>
           </h1>
 
           <p style={{
             margin: '18px 0 0', fontFamily: "'Bitter', serif", fontWeight: 600,
             fontStyle: 'italic', fontSize: 'clamp(20px, 2.6vw, 27px)',
             lineHeight: 1.3, color: '#7a5c3e',
-          }}>Aspiring Embedded Systems Engineer</p>
+          }}>{profile.tagline}</p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 28 }}>
             <a href="#projects" style={{
@@ -60,11 +62,7 @@ export default function Hero() {
             margin: '22px 0 0', fontFamily: "'Nunito Sans', sans-serif",
             fontSize: 18, lineHeight: 1.65, color: '#4a3b30', maxWidth: '56ch',
           }}>
-            I'm a Computer Science + Electrical Engineering student at Georgia Tech with a
-            simple goal of building embedded systems from the ground up, for the rest of my life. I love the whole loop
-            of firmware in C, designing the PCB in KiCad, wiring, testing, and 3D printing the
-            enclosure that holds it all. Seeing what I built come to life in the physical world
-            is everything.
+            {profile.heroIntro}
           </p>
         </div>
 
@@ -76,7 +74,7 @@ export default function Hero() {
             overflow: 'hidden', boxShadow: '0 8px 26px rgba(90,70,50,.12)',
             background: '#f5eddd',
           }}>
-            <img src="/assets/IMG_1927.jpeg" alt="Cyrus Yong" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src={profile.photo} alt={`${profile.firstName} ${profile.lastName}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
         </div>
 

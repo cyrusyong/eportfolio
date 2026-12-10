@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { featuredProject, moreProjects } from '../data/career'
 
 function Lightbox({ src, alt, onClose }) {
   return (
@@ -72,135 +73,7 @@ function Chip({ label, small }) {
   )
 }
 
-const primpadTags = ['Raspberry Pi Pico', 'RP2040', 'Bare-metal C', 'TinyUSB', 'USB HID', 'KiCad', '3D Printing']
-
-const keyMap = [
-  { key: 'K1', desc: "Autoclicker, send 'F' every few seconds" },
-  { key: 'K2', desc: 'Launch app + skip loading screens' },
-  { key: 'K3', desc: 'Open Discord + send message' },
-  { key: 'K4', desc: 'Press to make PC shut down in 30s', danger: true },
-]
-
-const timeline = [
-  {
-    date: 'June 15, 2026 · 10:13 PM',
-    text: "Have a Raspberry Pi Pico + 4 SPST switches on the breadboard. Plan: add four LEDs and each switch corresponds to one LED and lights it up on press.",
-  },
-  {
-    date: 'June 15, 2026 · 11:52 PM',
-    text: "Autoclicker functionality implemented on the breadboard. Need to swap the toggle switches functionality for push buttons to match real mechanical keyboard switches.",
-  },
-  {
-    date: 'June 16, 2026 · 12:19 AM',
-    text: "Replaced to push button switches. SW1 Autoclicker is complete. LED turns on and the 'F' key is sent at random intervals between 0.5 and 1.5 seconds.",
-    img: '/assets/IMG_9982.jpeg',
-    imgAlt: 'Breadboard prototype with push button switches',
-  },
-  {
-    date: 'June 17, 2026 · 12:36 AM',
-    text: "Added button debouncer to SW1 which fixed the issue where the switch needed to be held down for seconds before the function fired. Started implementing SW2: opening an app through the Windows Start menu.",
-  },
-  {
-    date: 'June 17, 2026 · 2:34 PM',
-    text: "All four switch firmware functions are done. Needs testing later. Moving on to schematic design.",
-  },
-  {
-    date: 'June 17, 2026 · 3:05 PM',
-    text: "Schematic complete and footprints assigned. Checked the Hive's parts inventory. I am planning to use 4 Cherry MX mechanical keyboard switches. Now arranging parts in the PCB editor.",
-    img: '/assets/kicad_layout.png',
-    imgAlt: 'KiCad PCB layout',
-  },
-  {
-    date: 'June 17, 2026 · 4:03 PM',
-    text: "PCB design finished. Generated Gerber and drill files. Will go to the Hive tomorrow to have the board drilled out.",
-  },
-  {
-    date: 'June 17, 2026 · 10:58 PM',
-    text: "SW3 bug: if the target app is minimized but not closed, typing its name in the Start menu and hitting Enter won't reopen it. The app has to be fully closed for the macro to work. Working on a fix.",
-  },
-  {
-    date: 'June 17, 2026 · 11:41 PM',
-    text: "Firmware is complete. Fragile, but it works.",
-  },
-  {
-    date: 'June 21, 2026 · 8:42 PM',
-    text: "Ordered the PCBs on JLCPCB as a backup in case the Hive machines can't get fixed in time. Also installed Fusion 360 to start designing the 3D enclosure.",
-  },
-  {
-    date: 'July 5, 2026 · 5:29 PM',
-    text: "PCBs arrived from JLCPCB.",
-  },
-  {
-    date: 'July 9, 2026 · 3:07 PM',
-    text: "Got the SMD red LED and resistor. SMD components were extremely small used the Hive's microscope station to solder them. Struggled but got it done.",
-    img: '/assets/wiring.png',
-    imgAlt: 'Internals and wiring',
-  },
-  {
-    date: 'July 9, 2026 · 11:59 AM',
-    text: "All electronic components are soldered on. Cherry MX switches are mounted. Just needs final testing on PC and keycaps.",
-  },
-  {
-    date: 'July 20, 2026 · 8:29 PM',
-    text: "First iteration of the enclosure printed. All PCB mounting holes line up with the board.",
-    img: '/assets/3d_design.png',
-    imgAlt: '3D printed enclosure',
-  },
-]
-
-const skills = [
-  {
-    label: 'USB HID & TinyUSB',
-    desc: 'Configured USB descriptors so the RP2040 enumerates on any PC as a composite HID device. Part keyboard, part mouse.',
-  },
-  {
-    label: 'Button Debouncing',
-    desc: 'Diagnosed why a single press registered as multiple clicks and implemented a 50ms debounce window in firmware to filter it out.',
-  },
-  {
-    label: 'GPIO & Timing Logic',
-    desc: 'Used GPIO interrupts to detect presses and built timer spaced macro sequences so the PC has time to respond between each synthetic keypress.',
-  },
-  {
-    label: 'PCB Design (KiCad)',
-    desc: "Drew the schematic, assigned footprints against the Hive's actual parts inventory, laid out the board, and generated Gerber and drill files for fabrication.",
-  },
-  {
-    label: 'SMD Soldering & Verification',
-    desc: "Hand soldered a SMD LED and resistor under the Hive's microscope, then verified every connection with a multimeter before powering the board.",
-  },
-  {
-    label: '3D Modeling & Printing',
-    desc: 'Designed the enclosure from scratch in Fusion 360 and printed it so the PCB mounting holes lined up on the first iteration.',
-  },
-]
-
-const moreProjects = [
-  {
-    title: 'STM32 Vending Machine',
-    date: 'Jun 2026 – Present',
-    desc: 'FSM driven C firmware on an STM32 Nucleo F446RE. GPIO EXTI button navigation, payment logic, PWM servo gates, IR drop detection, OLED menu, and RTC timestamped logging to microSD card.',
-    tags: ['STM32', 'I2C / SPI', 'FatFS'],
-  },
-  {
-    title: 'STM32 Temp Data Logger',
-    date: 'Jun 2026 – Present',
-    desc: 'Bare metal C on STM32 sampling a BME280 (temp / humidity / pressure) over I2C a set interval, logging timestamped readings to a FAT32 microSD over SPI for analysis.',
-    tags: ['BME280', 'I2C', 'SPI / FatFS'],
-  },
-  {
-    title: 'USB HID Autoclicker',
-    date: 'May – Jun 2026',
-    desc: 'Bare metal RP2040 firmware built from scratch, emulating a USB HID keyboard over TinyUSB, paired with a custom PCB designed in KiCad. The predecessor to PrimPad.',
-    tags: ['RP2040', 'TinyUSB', 'KiCad'],
-  },
-  {
-    title: 'LTC2308 ADC for SCOMP',
-    date: 'Jan – May 2026',
-    desc: 'Custom VHDL I/O peripheral letting a 16 bit SCOMP processor read a 12 bit LTC2308 ADC over SPI. A 5 state FSM manages 25 MHz SPI timing behind a memory mapped register interface.',
-    tags: ['VHDL', 'FPGA', 'SPI'],
-  },
-]
+const { tags: primpadTags, keyMap, timeline, skillsGained: skills } = featuredProject
 
 export default function Projects() {
   const [lightbox, setLightbox] = useState(null)
@@ -218,26 +91,26 @@ export default function Projects() {
             fontFamily: "'Nunito Sans', sans-serif", fontWeight: 800, fontSize: 11,
             letterSpacing: '1px', textTransform: 'uppercase', color: '#fbf6ec',
             background: 'var(--acc, #c05f2c)', padding: '6px 11px', borderRadius: 999,
-          }}>DISCOVERY PROJECT</span>
+          }}>{featuredProject.badge}</span>
           <h3 style={{
             margin: 0, fontFamily: "'Bitter', serif", fontWeight: 800,
             fontSize: 26, color: 'var(--acc, #c05f2c)',
-          }}>PrimPad</h3>
+          }}>{featuredProject.title}</h3>
         </div>
 
         <p style={{
           margin: '0 0 8px', fontFamily: "'Bitter', serif", fontWeight: 600,
           fontSize: 18, color: '#7a5c3e',
-        }}>Custom 4 key USB HID macropad — firmware + PCB + enclosure</p>
+        }}>{featuredProject.subtitle}</p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
           {primpadTags.map(t => <Chip key={t} label={t} />)}
         </div>
 
         {/* Hero image */}
-        <div onClick={() => setLightbox({ src: '/assets/final_cropped.jpg', alt: 'PrimPad hero shot' })}
+        <div onClick={() => setLightbox(featuredProject.heroImage)}
           style={{ height: 560, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', marginBottom: 12, cursor: 'zoom-in' }}>
-          <img src="/assets/final_cropped.jpg" alt="PrimPad hero shot" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={featuredProject.heroImage.src} alt={featuredProject.heroImage.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
 
         {/* Gallery grid */}
@@ -245,21 +118,15 @@ export default function Projects() {
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
           gap: 12, marginBottom: 28,
         }}>
-          <div onClick={() => setLightbox({ src: '/assets/kicad_layout.png', alt: 'KiCad PCB layout' })}
-            style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
-            <img src="/assets/kicad_layout.png" alt="KiCad PCB layout" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          </div>
-          <div onClick={() => setLightbox({ src: '/assets/3d_design.png', alt: '3D printed enclosure' })}
-            style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
-            <img src="/assets/3d_design.png" alt="3D printed enclosure" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          </div>
-          <div onClick={() => setLightbox({ src: '/assets/wiring.png', alt: 'Internals / wiring' })}
-            style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
-            <img src="/assets/wiring.png" alt="Internals / wiring" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          </div>
+          {featuredProject.gallery.map(img => (
+            <div key={img.src} onClick={() => setLightbox(img)}
+              style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
+              <img src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+          ))}
           <div style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd' }}>
             <video
-              src="/assets/IMG_0218.mp4"
+              src={featuredProject.video}
               controls
               playsInline
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -271,36 +138,11 @@ export default function Projects() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '28px 42px' }}>
 
           <div style={{ flex: '2 1 380px', minWidth: 300 }}>
-            <p style={{ margin: '0 0 14px', fontSize: 17, lineHeight: 1.68, color: '#4a3b30' }}>
-              PrimPad is a four key USB macropad I designed and built from the ground up. Firmware,
-              PCB board, and enclosure all my own work. It runs on a Raspberry Pi Pico (RP2040)
-              flashed with bare metal C firmware I wrote against the TinyUSB stack, so the board
-              shows up on any computer as a standard USB HID composite device: part keyboard, part mouse.
-            </p>
-            <p style={{ margin: '0 0 14px', fontSize: 17, lineHeight: 1.68, color: '#4a3b30' }}>
-              Each key is mapped to a macro I use. The first is an autoclicker: press it and
-              the firmware fires a rapid, repeating stream of 'F' keypresses. I use this for games and
-              anything that rewards mashing one key. The second is an app launcher: a single tap opens
-              a pinned app from the Windows taskbar, then runs a timed series of presses to advance
-              through its loading and start up screens so I skip straight to the part I care about.
-              The third key is a macro that brings Discord to the foreground, opens a specific conversation,
-              types a preset message, and sends it, all from one press. The fourth button is to shut down the PC in thirty seconds.
-            </p>
-            <p style={{ margin: '0 0 14px', fontSize: 17, lineHeight: 1.68, color: '#4a3b30' }}>
-              I built PrimPad to practice building every layer of the stack. On the firmware side I
-              handled USB descriptor setup and key event reporting through TinyUSB, debounced the
-              switches, and built the timing logic for the multi step macros. The launcher and Discord
-              keys in particular depend on carefully spaced delays so the app has time to respond
-              between inputs. On the hardware side I designed a custom PCB in KiCad, laying out the
-              Raspberry Pi Pico, the keyboard switches, and a SMD LED and resistor. I then modeled and
-              3D printed a custom enclosure to house the board and give the pad a solid, finished feel
-              on the desk.
-            </p>
-            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.68, color: '#4a3b30' }}>
-              PrimPad grew directly out of an earlier single button HID controller project. PrimPad is
-              small, but it touches everything I enjoy about embedded work: writing firmware, designing
-              the board it runs on, the wiring and testing, and an enclosure I designed myself.
-            </p>
+            {featuredProject.paragraphs.map((text, i) => (
+              <p key={i} style={{ margin: i < featuredProject.paragraphs.length - 1 ? '0 0 14px' : 0, fontSize: 17, lineHeight: 1.68, color: '#4a3b30' }}>
+                {text}
+              </p>
+            ))}
           </div>
 
           {/* Key Map */}

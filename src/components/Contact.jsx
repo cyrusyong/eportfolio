@@ -1,9 +1,4 @@
-const contacts = [
-  { label: 'Email', value: 'cyong34@gatech.edu', href: 'mailto:cyong34@gatech.edu' },
-  { label: 'GitHub', value: 'github.com/cyrusyong', href: 'https://github.com/cyrusyong', external: true },
-  { label: 'LinkedIn', value: 'in/cyrus-yong', href: 'https://www.linkedin.com/in/cyrus-yong/', external: true },
-  { label: 'Phone', value: '(678) 756-6713', href: 'tel:+16787566713' },
-]
+import { contacts } from '../data/career'
 
 export default function Contact() {
   return (
