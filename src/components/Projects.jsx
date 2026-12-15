@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { featuredProject, moreProjects } from '../data/career'
 
-function Lightbox({ src, alt, onClose }) {
+function Lightbox({ src, alt, video, onClose }) {
   return (
     <div
       onClick={onClose}
@@ -12,16 +12,31 @@ function Lightbox({ src, alt, onClose }) {
         cursor: 'zoom-out', padding: 24,
       }}
     >
-      <img
-        src={src}
-        alt={alt}
-        onClick={e => e.stopPropagation()}
-        style={{
-          maxWidth: '100%', maxHeight: '90vh',
-          borderRadius: 12, boxShadow: '0 16px 64px rgba(0,0,0,.5)',
-          cursor: 'default',
-        }}
-      />
+      {video ? (
+        <video
+          src={video}
+          poster={src}
+          aria-label={alt}
+          autoPlay muted loop playsInline controls
+          onClick={e => e.stopPropagation()}
+          style={{
+            maxWidth: '100%', maxHeight: '90vh',
+            borderRadius: 12, boxShadow: '0 16px 64px rgba(0,0,0,.5)',
+            cursor: 'default',
+          }}
+        />
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          onClick={e => e.stopPropagation()}
+          style={{
+            maxWidth: '100%', maxHeight: '90vh',
+            borderRadius: 12, boxShadow: '0 16px 64px rgba(0,0,0,.5)',
+            cursor: 'default',
+          }}
+        />
+      )}
       <button
         onClick={onClose}
         style={{
@@ -73,7 +88,44 @@ function Chip({ label, small }) {
   )
 }
 
-const { tags: primpadTags, keyMap, timeline, skillsGained: skills } = featuredProject
+// A muted, looping clip that plays like a GIF (much smaller than the GIF itself).
+function Clip({ src, poster, alt, style }) {
+  return (
+    <video
+      src={src} poster={poster} aria-label={alt}
+      autoPlay muted loop playsInline preload="metadata"
+      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style }}
+    />
+  )
+}
+
+function Checklist({ items }) {
+  return (
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+      {items.map(({ done, text, label = 'in progress' }, i) => (
+        <li key={text} style={{
+          display: 'flex', gap: 11, alignItems: 'flex-start', padding: '11px 0',
+          borderBottom: i < items.length - 1 ? '1px dashed #dccbb0' : 'none',
+          fontSize: 15, lineHeight: 1.4, color: done ? '#4a3b30' : '#7a6858',
+        }}>
+          <span style={{
+            flexShrink: 0, width: 18, height: 18, marginTop: 1, borderRadius: 5,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 12, fontWeight: 800, color: '#fbf6ec',
+            background: done ? 'var(--acc, #c05f2c)' : 'transparent',
+            border: done ? '1.5px solid var(--acc, #c05f2c)' : '1.5px dashed #cbb692',
+          }}>{done ? '✓' : ''}</span>
+          <span>
+            {text}
+            {!done && <span style={{ color: '#a76f2b', fontWeight: 700 }}> · {label}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const { tags: featuredTags, keyMap, progress, timeline, skillsGained: skills } = featuredProject
 
 export default function Projects() {
   const [lightbox, setLightbox] = useState(null)
@@ -81,7 +133,7 @@ export default function Projects() {
 
   return (
     <>
-    {lightbox && <Lightbox src={lightbox.src} alt={lightbox.alt} onClose={() => setLightbox(null)} />}
+    {lightbox && <Lightbox src={lightbox.src} alt={lightbox.alt} video={lightbox.video} onClose={() => setLightbox(null)} />}
     <section id="projects" style={{ scrollMarginTop: 96, marginBottom: 40 }}>
       <SectionCard number="03" title="Projects">
 
@@ -96,6 +148,12 @@ export default function Projects() {
             margin: 0, fontFamily: "'Bitter', serif", fontWeight: 800,
             fontSize: 26, color: 'var(--acc, #c05f2c)',
           }}>{featuredProject.title}</h3>
+          {featuredProject.link && (
+            <a href={featuredProject.link} target="_blank" rel="noopener noreferrer"
+              style={{ fontWeight: 700, fontSize: 14, color: 'var(--acc, #c05f2c)', textDecoration: 'none', marginLeft: 'auto' }}>
+              GitHub ↗
+            </a>
+          )}
         </div>
 
         <p style={{
@@ -104,34 +162,63 @@ export default function Projects() {
         }}>{featuredProject.subtitle}</p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
-          {primpadTags.map(t => <Chip key={t} label={t} />)}
+          {featuredTags.map(t => <Chip key={t} label={t} />)}
         </div>
 
         {/* Hero image */}
-        <div onClick={() => setLightbox(featuredProject.heroImage)}
-          style={{ height: 560, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', marginBottom: 12, cursor: 'zoom-in' }}>
-          <img src={featuredProject.heroImage.src} alt={featuredProject.heroImage.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        </div>
+        {featuredProject.heroVideo ? (
+          <figure style={{ margin: '0 0 16px' }}>
+            <div style={{ border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd' }}>
+              <video
+                src={featuredProject.heroVideo.src} poster={featuredProject.heroVideo.poster}
+                aria-label={featuredProject.heroVideo.alt}
+                autoPlay muted loop playsInline controls preload="metadata"
+                style={{ width: '100%', maxHeight: 620, display: 'block', background: '#f5eddd' }}
+              />
+            </div>
+            {featuredProject.heroCaption && (
+              <figcaption style={{ fontSize: 14, color: '#7a6858', marginTop: 8 }}>{featuredProject.heroCaption}</figcaption>
+            )}
+          </figure>
+        ) : (
+          <div onClick={() => setLightbox(featuredProject.heroImage)}
+            style={{ height: 560, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', marginBottom: 12, cursor: 'zoom-in' }}>
+            <img src={featuredProject.heroImage.src} alt={featuredProject.heroImage.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          </div>
+        )}
 
         {/* Gallery grid */}
         <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: 12, marginBottom: 28,
+          display: 'grid',
+          // Clip galleries form a 2 x 2 grid like the README demos table; photo galleries stay compact.
+          gridTemplateColumns: featuredProject.video ? 'repeat(auto-fit, minmax(180px, 1fr))' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+          gap: 14, marginBottom: 28,
         }}>
           {featuredProject.gallery.map(img => (
-            <div key={img.src} onClick={() => setLightbox(img)}
-              style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
-              <img src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            </div>
+            <figure key={img.src} style={{ margin: 0 }}>
+              <div onClick={() => setLightbox(img)}
+                style={{ height: img.video ? undefined : 190, aspectRatio: img.video ? '4 / 3' : undefined, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd', cursor: 'zoom-in' }}>
+                {img.video
+                  ? <Clip src={img.video} poster={img.src} alt={img.alt} />
+                  : <img src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+              </div>
+              {img.video && (
+                <figcaption style={{ fontFamily: "'Bitter', serif", fontWeight: 700, fontSize: 14, color: '#5a4632', textAlign: 'center', marginTop: 7 }}>
+                  {img.alt}
+                </figcaption>
+              )}
+            </figure>
           ))}
-          <div style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd' }}>
-            <video
-              src={featuredProject.video}
-              controls
-              playsInline
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            />
-          </div>
+          {featuredProject.video && (
+            <div style={{ height: 190, border: '1px solid #dccbb0', borderRadius: 12, overflow: 'hidden', background: '#f5eddd' }}>
+              <video
+                src={featuredProject.video}
+                controls
+                playsInline
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Description + Key Map */}
@@ -145,14 +232,23 @@ export default function Projects() {
             ))}
           </div>
 
-          {/* Key Map */}
+          {/* Side panel: Key Map or Progress */}
           <div style={{ flex: '1 1 240px', minWidth: 240, alignSelf: 'flex-start' }}>
             <div style={{ border: '1px solid #e2d4ba', background: '#f5eddd', borderRadius: 12, overflow: 'hidden' }}>
               <div style={{
                 fontFamily: "'Bitter', serif", fontWeight: 700, fontSize: 15,
                 color: '#7a5c3e', padding: '14px 16px', borderBottom: '1px solid #e2d4ba',
-              }}>Key Map</div>
-              <div style={{ padding: '4px 16px 12px' }}>
+              }}>
+                {featuredProject.sidePanel === 'progress'
+                  ? `Progress · ${progress.filter(p => p.done).length} of ${progress.length}`
+                  : 'Key Map'}
+              </div>
+              {featuredProject.sidePanel === 'progress' ? (
+                <div style={{ padding: '4px 16px 8px' }}>
+                  <Checklist items={progress} />
+                </div>
+              ) : (
+                <div style={{ padding: '4px 16px 12px' }}>
                 {keyMap.map(({ key, desc, danger }, i) => (
                   <div key={key} style={{
                     display: 'flex', gap: 13, alignItems: 'center', padding: '13px 0',
@@ -167,6 +263,7 @@ export default function Projects() {
                   </div>
                 ))}
               </div>
+              )}
             </div>
           </div>
 
@@ -201,7 +298,7 @@ export default function Projects() {
                 label: '01', title: 'The Process',
                 content: (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-                    {timeline.map(({ date, text, img, imgAlt }, i) => (
+                    {timeline.map(({ date, text, img, imgAlt, video }, i) => (
                       <div key={i} style={{ display: 'flex', gap: 0 }}>
                         {/* Left spine */}
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 32, flexShrink: 0 }}>
@@ -227,18 +324,20 @@ export default function Projects() {
                             </p>
                             {img && (
                               <div
-                                onClick={() => setLightbox({ src: img, alt: imgAlt })}
+                                onClick={() => setLightbox({ src: img, alt: imgAlt, video })}
                                 style={{
                                   flexShrink: 0, cursor: 'zoom-in',
                                   border: '1px solid #dccbb0', borderRadius: 10, overflow: 'hidden',
                                   boxShadow: '0 2px 10px rgba(90,70,50,.1)',
                                 }}
                               >
-                                <img
-                                  src={img}
-                                  alt={imgAlt}
-                                  style={{ display: 'block', width: 220, height: 160, objectFit: 'cover' }}
-                                />
+                                {video
+                                  ? <Clip src={video} poster={img} alt={imgAlt} style={{ width: 220, height: 160 }} />
+                                  : <img
+                                      src={img}
+                                      alt={imgAlt}
+                                      style={{ display: 'block', width: 220, height: 160, objectFit: 'cover', background: '#fff' }}
+                                    />}
                               </div>
                             )}
                           </div>
@@ -249,7 +348,7 @@ export default function Projects() {
                 ),
               },
               {
-                label: '02', title: 'ECE Skills Gained',
+                label: '02', title: featuredProject.skillsTitle || 'Skills Gained',
                 content: (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
                     {skills.map(({ label, desc }) => (
@@ -299,13 +398,19 @@ export default function Projects() {
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14,
         }}>
-          {moreProjects.map(({ title, date, desc, tags, link, video, progress }) => {
-            const wide = Boolean(video || progress)
-            return (
+          {moreProjects.map(({ title, date, desc, tags, link, video, image }) => (
             <div key={title} style={{
               border: '1px solid #e2d4ba', background: '#f5eddd', borderRadius: 12, padding: '18px 20px',
-              gridColumn: wide ? '1 / -1' : undefined,
+              display: 'flex', flexDirection: 'column',
             }}>
+              {(video || image) && (
+                <div onClick={() => image && setLightbox(image)}
+                  style={{ height: 150, margin: '-4px -6px 14px', border: '1px solid #dccbb0', borderRadius: 10, overflow: 'hidden', cursor: image ? 'zoom-in' : undefined }}>
+                  {video
+                    ? <Clip src={video.src} poster={video.poster} alt={video.alt} />
+                    : <img src={image.src} alt={image.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+                </div>
+              )}
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <span style={{ fontFamily: "'Bitter', serif", fontWeight: 700, fontSize: 17, color: '#4a3b30' }}>
                   {title}
@@ -318,57 +423,11 @@ export default function Projects() {
                 )}
               </div>
               <div style={{ fontWeight: 700, fontSize: 13, color: '#a76f2b', margin: '5px 0 9px' }}>{date}</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 28px' }}>
-                <div style={{ flex: wide ? '1 1 320px' : '1 1 auto', minWidth: 0 }}>
-                  <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.55, color: '#4a3b30' }}>{desc}</p>
-                  {progress && (
-                    <div style={{ margin: '0 0 14px' }}>
-                      <div style={{
-                        fontFamily: "'Nunito Sans', sans-serif", fontWeight: 800, fontSize: 11,
-                        letterSpacing: '1px', textTransform: 'uppercase', color: '#b09a7d', marginBottom: 8,
-                      }}>
-                        Progress · {progress.filter(p => p.done).length} of {progress.length} milestones
-                      </div>
-                      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        {progress.map(({ done, text, label = 'in progress' }) => (
-                          <li key={text} style={{ display: 'flex', gap: 9, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.45, color: done ? '#4a3b30' : '#7a6858' }}>
-                            <span style={{
-                              flexShrink: 0, width: 16, height: 16, marginTop: 1, borderRadius: 4,
-                              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                              fontSize: 11, fontWeight: 800,
-                              background: done ? 'var(--acc, #c05f2c)' : 'transparent',
-                              border: done ? '1.5px solid var(--acc, #c05f2c)' : '1.5px dashed #cbb692',
-                              color: '#fbf6ec',
-                            }}>{done ? '✓' : ''}</span>
-                            <span>{text}{!done && <em style={{ color: '#a76f2b', fontStyle: 'normal', fontWeight: 700 }}> · {label}</em>}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {tags.map(t => <Chip key={t} label={t} small />)}
-                  </div>
-                </div>
-                {video && (
-                  <figure style={{ flex: '1 1 320px', margin: 0, minWidth: 0 }}>
-                    <div style={{ border: '1px solid #dccbb0', borderRadius: 10, overflow: 'hidden', background: '#f5eddd' }}>
-                      <video
-                        src={video.src}
-                        poster={video.poster}
-                        autoPlay muted loop playsInline controls preload="metadata"
-                        style={{ width: '100%', display: 'block' }}
-                      />
-                    </div>
-                    {video.caption && (
-                      <figcaption style={{ fontSize: 13, color: '#7a6858', marginTop: 6 }}>{video.caption}</figcaption>
-                    )}
-                  </figure>
-                )}
+              <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.55, color: '#4a3b30' }}>{desc}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 'auto' }}>
+                {tags.map(t => <Chip key={t} label={t} small />)}
               </div>
             </div>
-            )
-          })}
           ))}
         </div>
 
