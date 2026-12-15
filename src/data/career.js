@@ -206,8 +206,8 @@ export const moreProjects = [
   {
     title: 'Autonomous Delivery Robot',
     date: 'Nov 2026 – Present',
-    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. Next: ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
-    tags: ['ROS 2', 'C++', 'KiCad'],
+    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. ROS 2 Base is installed on a headless Raspberry Pi that I manage over SSH from a Linux server. Next: linking the Pi to an STM32, ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
+    tags: ['ROS 2', 'C++', 'Raspberry Pi', 'KiCad'],
   },
   {
     title: 'STM32 Temp Data Logger',
