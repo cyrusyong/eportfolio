@@ -62,7 +62,7 @@ export const education = [
 export const experience = [
   {
     title: 'Software Engineering Intern — Georgia Tech Research Institute (GTRI)',
-    dates: 'Aug 2026 – May 2027',
+    dates: 'Aug 2026 – Present',
     org: 'Applied Systems Laboratory · Systems Integration Division',
     bullets: [
       'Containerized every component of an existing hypersonic test suite with Docker, using a shared base image for common packages and logic, layered with per-component images that add only the dependencies each service needs.',
@@ -83,10 +83,23 @@ export const experience = [
   },
 ]
 
-// The large featured project at the top of the Projects section.
-export const featuredProject = {
+// PrimPad's full write-up. It was the featured project until Dec 2026 and now shows as a
+// More Projects card. To feature it again, change "featuredProject = roboprimp" further down to "featuredProject = primpad".
+export const primpad = {
   badge: 'DISCOVERY PROJECT',
   title: 'PrimPad',
+  link: 'https://github.com/cyrusyong/macropad',
+  sidePanel: 'keyMap',
+  skillsTitle: 'ECE Skills Gained',
+  // Milestones from the build log below.
+  progress: [
+    { done: true, text: 'Breadboard prototype on a Raspberry Pi Pico, autoclicker working' },
+    { done: true, text: 'Firmware for all four macros, with switch debouncing' },
+    { done: true, text: 'KiCad schematic and PCB layout, Gerber and drill files' },
+    { done: true, text: 'PCBs fabricated by JLCPCB' },
+    { done: true, text: 'SMD LED and resistor soldered, Cherry MX switches mounted' },
+    { done: true, text: 'Enclosure designed in Fusion 360 and 3D printed' },
+  ],
   subtitle: 'Custom 4 key USB HID macropad — firmware + PCB + enclosure',
   tags: ['Raspberry Pi Pico', 'RP2040', 'Bare-metal C', 'TinyUSB', 'USB HID', 'KiCad', '3D Printing'],
   heroImage: { src: '/assets/final_cropped.jpg', alt: 'PrimPad hero shot' },
@@ -202,15 +215,131 @@ export const featuredProject = {
   ],
 }
 
+// RoboPrimp, the featured project at the top of the Projects section.
+// Progress mirrors the Status list in the repo README: https://github.com/cyrusyong/delivery_primp
+export const roboprimp = {
+  badge: 'CURRENT PROJECT',
+  title: 'RoboPrimp',
+  subtitle: 'Autonomous indoor delivery robot: ROS 2, Gazebo, SLAM, and Nav2',
+  link: 'https://github.com/cyrusyong/delivery_primp',
+  tags: ['ROS 2', 'C++', 'Gazebo', 'URDF / xacro', 'slam_toolbox', 'Nav2', 'RViz', 'Raspberry Pi', 'micro-ROS', 'GitHub Actions'],
+  heroVideo: { src: '/assets/roboprimp/nav2_autonomous_drive.mp4', poster: '/assets/roboprimp/nav2_autonomous_drive.jpg', alt: 'Nav2 driving RoboPrimp to a goal (RViz left, Gazebo right)' },
+  heroCaption: 'Nav2 driving the robot to a goal on its own in simulation. RViz on the left, Gazebo on the right.',
+  // Shown as a grid of looping clips, like the Demos table in the README.
+  gallery: [
+    { video: '/assets/roboprimp/rviz_urdf.mp4', src: '/assets/roboprimp/rviz_urdf.jpg', alt: 'URDF model in RViz' },
+    { video: '/assets/roboprimp/gazebo_lidar.mp4', src: '/assets/roboprimp/gazebo_lidar.jpg', alt: 'Simulated lidar in Gazebo' },
+    { video: '/assets/roboprimp/rviz_lidar.mp4', src: '/assets/roboprimp/rviz_lidar.jpg', alt: 'Lidar scan in RViz' },
+    { video: '/assets/roboprimp/teleop_slam_mapping.mp4', src: '/assets/roboprimp/teleop_slam_mapping.jpg', alt: 'Teleop driving while SLAM maps the room' },
+  ],
+  paragraphs: [
+    'RoboPrimp is an autonomous indoor delivery robot I am building on ROS 2 in C++. The goal is a small robot that carries a payload on top and drives itself to a destination, avoiding obstacles along the way.',
+    'The whole robot runs end to end in simulation today. I modeled it in URDF/xacro with a differential drive, caster, lidar, and IMU, and spawned it in a custom Gazebo world with walls and obstacles. A ROS–Gazebo bridge carries cmd_vel, odometry, IMU, lidar scans, TF, and joint states into ROS 2. I drove it around with keyboard teleop while slam_toolbox built a map of the room, then used that saved map with Nav2 so the robot plans a path and drives to any goal I click in RViz.',
+    'Alongside the simulation I wrote a status hub and a log monitor node with a custom RobotStatus message and SetStatus, SetPosition, and SetBattery services, which will tie into delivery behavior later. GitHub Actions checks formatting with clang-format and builds both packages on every push.',
+    'Now I am moving to real hardware: a Raspberry Pi 3B+ running ROS 2 as the main computer, which I set up and manage over SSH, and an STM32 Nucleo-F446RE running micro-ROS for motor and encoder control. Next, an RPLIDAR C1 so the same SLAM and Nav2 setup can run on the physical robot.',
+  ],
+  sidePanel: 'progress',
+  progress: [
+    { done: true, text: 'Status hub + log monitor nodes, custom message and services' },
+    { done: true, text: 'URDF/xacro model: differential drive, lidar, IMU' },
+    { done: true, text: 'Custom Gazebo world + ROS–Gazebo bridge' },
+    { done: true, text: 'Keyboard teleop' },
+    { done: true, text: 'Mapping with slam_toolbox' },
+    { done: true, text: 'Autonomous navigation with Nav2' },
+    { done: false, label: 'in progress', text: 'Hardware: Raspberry Pi 3B+ + STM32 Nucleo with micro-ROS' },
+    { done: false, label: 'next', text: 'RPLIDAR C1 with SLAM and Nav2 on hardware' },
+    { done: false, label: 'next', text: 'Delivery behavior tied to Nav2 goals' },
+  ],
+  timeline: [
+    {
+      date: 'Mid Nov 2026',
+      text: 'Started the ROS 2 workspace with GitHub Actions CI and clang-format. Created a RobotStatus message, a status hub that publishes it, and a status monitor that subscribes and flags warnings and errors.',
+    },
+    {
+      date: 'Nov 2026',
+      text: 'Added SetStatus, SetPosition, and SetBattery services to the hub, with validation like rejecting negative battery levels. Later fixed log spam by having the monitor check which logger a message came from.',
+    },
+    {
+      date: 'Early Dec 2026',
+      text: 'Modeled the robot in URDF: two drive wheels, a caster, and a lidar link, each with collision and inertial properties. Converted it to xacro, added a base_footprint, and added the description package to CI.',
+      img: '/assets/roboprimp/rviz_urdf.jpg',
+      video: '/assets/roboprimp/rviz_urdf.mp4',
+      imgAlt: 'URDF model in RViz',
+    },
+    {
+      date: 'Dec 2026 · Week 2',
+      text: 'Brought the robot into Gazebo: a custom world with walls, IMU and lidar sensors, a bridge for TF and joint states, RViz launching alongside Gazebo, and keyboard driving with teleop_twist_keyboard.',
+      img: '/assets/roboprimp/gazebo_lidar.jpg',
+      video: '/assets/roboprimp/gazebo_lidar.mp4',
+      imgAlt: 'Simulated lidar in Gazebo',
+    },
+    {
+      date: 'Dec 2026 · Week 2',
+      text: 'Added obstacles, a 360 degree lidar scan, and odometry. Drove the robot around with teleop while slam_toolbox built and saved a map of the room.',
+      img: '/assets/roboprimp/slam_map.png',
+      imgAlt: 'Saved SLAM map of the room',
+    },
+    {
+      date: 'Dec 2026 · Week 2',
+      text: 'Autonomous navigation working: Nav2 localizes on the saved map, plans a path around obstacles, and drives to goals set in RViz.',
+      img: '/assets/roboprimp/nav2_autonomous_drive.jpg',
+      video: '/assets/roboprimp/nav2_autonomous_drive.mp4',
+      imgAlt: 'Nav2 autonomous drive',
+    },
+    {
+      date: 'Mid Dec 2026',
+      text: 'Started hardware bring up: installed ROS 2 Base on a Raspberry Pi and manage it over SSH from a Linux server. Next is linking it to an STM32 running micro-ROS. Also documented progress in the README with demo clips.',
+    },
+  ],
+  skillsTitle: 'Skills Gained',
+  skillsGained: [
+    {
+      label: 'ROS 2 Nodes & Interfaces',
+      desc: 'Wrote C++ (rclcpp) publishers, subscribers, and service servers with a custom message and three custom services.',
+    },
+    {
+      label: 'Robot Modeling (URDF / xacro)',
+      desc: 'Built the robot description with links, joints, collision, and inertial properties, then made it parametric with xacro.',
+    },
+    {
+      label: 'Gazebo Simulation',
+      desc: 'Built a custom world with sensors and bridged its topics into ROS 2 with ros_gz_bridge so the rest of the stack runs unchanged.',
+    },
+    {
+      label: 'SLAM',
+      desc: 'Mapped the room with slam_toolbox from lidar and odometry, and saved the map for navigation.',
+    },
+    {
+      label: 'Autonomous Navigation (Nav2)',
+      desc: 'Configured Nav2 for localization, path planning, and driving to goals on the saved map.',
+    },
+    {
+      label: 'CI & Code Quality',
+      desc: 'GitHub Actions builds both packages on ROS 2 and enforces clang-format on every push.',
+    },
+  ],
+}
+
+export const featuredProject = roboprimp
+
+// Projects with their own page, opened from a More Projects card with a matching `page` key.
+// Each uses the same layout as the featured project.
+export const projectPages = { primpad, roboprimp }
+
 export const moreProjects = [
   {
-    title: 'Autonomous Delivery Robot',
-    date: 'Nov 2026 – Present',
-    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. ROS 2 Base is installed on a headless Raspberry Pi that I manage over SSH from a Linux server. Next: linking the Pi to an STM32, ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
-    tags: ['ROS 2', 'C++', 'Raspberry Pi', 'KiCad'],
+    title: 'PrimPad',
+    date: 'May – Aug 2026',
+    desc: 'Custom 4 key USB HID macropad, built from the ground up: bare metal C firmware on a Raspberry Pi Pico (RP2040) using TinyUSB, a custom KiCad PCB, and a 3D printed enclosure. Keys run an autoclicker, an app launcher that skips loading screens, a Discord message macro, and a PC shutdown.',
+    tags: ['RP2040', 'TinyUSB', 'USB HID', 'KiCad', '3D Printing'],
+    link: 'https://github.com/cyrusyong/macropad',
+    image: { src: '/assets/final_cropped.jpg', alt: 'PrimPad macropad' },
+    // Opens the full project page (see projectPages below).
+    page: 'primpad',
   },
   {
     title: 'STM32 Temp Data Logger',
+    link: 'https://github.com/cyrusyong/temperature_logger',
     date: 'Jun – Aug 2026',
     desc: 'Bare metal C on STM32 sampling a BME280 (temp / humidity / pressure) over I2C at a set interval, logging timestamped readings to a FAT32 microSD over SPI for analysis.',
     tags: ['BME280', 'I2C', 'SPI / FatFS'],
@@ -254,7 +383,7 @@ export const roadmap = [
   {
     status: 'in-progress',
     title: 'Robotics with ROS 2',
-    desc: 'Building an autonomous delivery robot in C++ on ROS 2, with custom messages and services, sensor-driven obstacle avoidance, motor control, and a custom PCB and enclosure.',
+    desc: 'Building an autonomous delivery robot in C++ on ROS 2. SLAM mapping and Nav2 autonomous navigation work in Gazebo simulation; next is bringing it up on real hardware with a Raspberry Pi and an STM32 running micro-ROS.',
   },
   {
     status: 'next',
