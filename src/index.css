@@ -14,3 +14,23 @@ a:hover { color: #c05f2c; }
 ::-webkit-scrollbar-track { background: #e7dcc7; }
 ::-webkit-scrollbar-thumb { background: #cbb692; border: 2px solid #e7dcc7; border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: #b8a179; }
+
+/* Project cards zoom slightly on hover. */
+.project-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+  will-change: transform;
+}
+.project-card:hover, .project-card:focus-visible {
+  transform: scale(1.03);
+  box-shadow: 0 10px 28px rgba(90,70,50,.18);
+  position: relative;
+  z-index: 1;
+}
+.project-card:focus-visible { outline: 2px solid #c05f2c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .project-card { transition: none; }
+  .project-card:hover, .project-card:focus-visible { transform: none; }
+}
+
+@keyframes modal-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes modal-pop { from { opacity: 0; transform: translateY(12px) scale(.98) } to { opacity: 1; transform: none } }

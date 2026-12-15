@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { featuredProject, moreProjects } from '../data/career'
 import ProjectShowcase, { Lightbox, SectionCard, Chip, Clip } from './ProjectShowcase'
+import { openProject } from './ProjectModal'
 
 export default function Projects() {
   const [lightbox, setLightbox] = useState(null)
@@ -28,11 +29,11 @@ export default function Projects() {
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14,
         }}>
           {moreProjects.map(({ title, date, desc, tags, link, video, image, page }) => (
-            <div key={title}
+            <div key={title} className="project-card"
               {...(page ? {
                 role: 'link', tabIndex: 0, 'aria-label': `Open the ${title} project page`,
-                onClick: () => { window.location.hash = `#project/${page}` },
-                onKeyDown: e => { if (e.key === 'Enter') window.location.hash = `#project/${page}` },
+                onClick: () => openProject(page),
+                onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(page) } },
               } : {})}
               style={{
               cursor: page ? 'pointer' : undefined,
