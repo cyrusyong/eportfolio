@@ -65,7 +65,7 @@ const glanceItems = about.glance;
 export default function About() {
   return (
     <section id="about" style={{ scrollMarginTop: 96, marginBottom: 40 }}>
-      <SectionCard number="01" title="About Me">
+      <SectionCard number="03" title="About Me">
         <div style={{ display: "flex", flexWrap: "wrap", gap: "30px 46px" }}>
           {/* Body text */}
           <div style={{ flex: "2 1 360px", minWidth: 300 }}>

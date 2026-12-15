@@ -91,6 +91,15 @@ export const primpad = {
   link: 'https://github.com/cyrusyong/macropad',
   sidePanel: 'keyMap',
   skillsTitle: 'ECE Skills Gained',
+  // Milestones from the build log below.
+  progress: [
+    { done: true, text: 'Breadboard prototype on a Raspberry Pi Pico, autoclicker working' },
+    { done: true, text: 'Firmware for all four macros, with switch debouncing' },
+    { done: true, text: 'KiCad schematic and PCB layout, Gerber and drill files' },
+    { done: true, text: 'PCBs fabricated by JLCPCB' },
+    { done: true, text: 'SMD LED and resistor soldered, Cherry MX switches mounted' },
+    { done: true, text: 'Enclosure designed in Fusion 360 and 3D printed' },
+  ],
   subtitle: 'Custom 4 key USB HID macropad — firmware + PCB + enclosure',
   tags: ['Raspberry Pi Pico', 'RP2040', 'Bare-metal C', 'TinyUSB', 'USB HID', 'KiCad', '3D Printing'],
   heroImage: { src: '/assets/final_cropped.jpg', alt: 'PrimPad hero shot' },
@@ -313,6 +322,10 @@ export const roboprimp = {
 
 export const featuredProject = roboprimp
 
+// Projects with their own page, opened from a More Projects card with a matching `page` key.
+// Each uses the same layout as the featured project.
+export const projectPages = { primpad, roboprimp }
+
 export const moreProjects = [
   {
     title: 'PrimPad',
@@ -321,9 +334,12 @@ export const moreProjects = [
     tags: ['RP2040', 'TinyUSB', 'USB HID', 'KiCad', '3D Printing'],
     link: 'https://github.com/cyrusyong/macropad',
     image: { src: '/assets/final_cropped.jpg', alt: 'PrimPad macropad' },
+    // Opens the full project page (see projectPages below).
+    page: 'primpad',
   },
   {
     title: 'STM32 Temp Data Logger',
+    link: 'https://github.com/cyrusyong/temperature_logger',
     date: 'Jun – Aug 2026',
     desc: 'Bare metal C on STM32 sampling a BME280 (temp / humidity / pressure) over I2C at a set interval, logging timestamped readings to a FAT32 microSD over SPI for analysis.',
     tags: ['BME280', 'I2C', 'SPI / FatFS'],

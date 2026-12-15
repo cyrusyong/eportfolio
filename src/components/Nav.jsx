@@ -23,7 +23,7 @@ export default function Nav() {
         display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '2px 4px',
         fontFamily: "'Nunito Sans', sans-serif", fontWeight: 700, fontSize: 13,
       }}>
-        {['About', 'Background', 'Projects', 'Goals', 'Resume'].map(label => (
+        {['Projects', 'Background', 'About', 'Goals', 'Resume'].map(label => (
           <a key={label} href={`#${label === 'Background' ? 'specs' : label.toLowerCase()}`}
             style={{ padding: '8px 12px', color: '#6f5f50', letterSpacing: '.3px' }}>
             {label}
