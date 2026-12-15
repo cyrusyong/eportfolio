@@ -31,12 +31,12 @@ export const about = {
 
 export const skills = {
   embedded: [
-    'C (bare metal)', 'STM32 / ARM Cortex M', 'RP2040',
+    'C (bare metal)', 'STM32 / ARM Cortex M', 'RP2040', 'Raspberry Pi',
     'VHDL / FPGA', 'SPI / I2C / UART', 'PWM / GPIO / Timers',
     'KiCad (PCB)', 'Fusion 360', '3D Printing', 'Scope / Logic Analyzer',
   ],
   languages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'VHDL', 'Assembly'],
-  softwareTools: ['ROS 2', 'Docker', 'Kubernetes', 'NATS', 'Prometheus', 'Grafana', 'FastAPI', 'ReactJS', 'LiteLLM', 'OpenCV', 'Git / Linux', 'AWS', 'Firebase'],
+  softwareTools: ['ROS 2', 'Docker', 'Kubernetes', 'NATS', 'Prometheus', 'Grafana', 'FastAPI', 'ReactJS', 'LiteLLM', 'OpenCV', 'Git', 'Linux / Bash', 'SSH', 'AWS', 'Firebase'],
 }
 
 export const interests = [
@@ -206,8 +206,8 @@ export const moreProjects = [
   {
     title: 'Autonomous Delivery Robot',
     date: 'Nov 2026 – Present',
-    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. Next: ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
-    tags: ['ROS 2', 'C++', 'KiCad'],
+    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. ROS 2 Base is installed on a headless Raspberry Pi that I manage over SSH from a Linux server. Next: linking the Pi to an STM32, ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
+    tags: ['ROS 2', 'C++', 'Raspberry Pi', 'KiCad'],
   },
   {
     title: 'STM32 Temp Data Logger',
