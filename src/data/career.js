@@ -204,10 +204,23 @@ export const featuredProject = {
 
 export const moreProjects = [
   {
-    title: 'Autonomous Delivery Robot',
+    title: 'Autonomous Delivery Robot (RoboPrimp)',
     date: 'Nov 2026 – Present',
-    desc: 'ROS 2 robot in C++ that carries a payload on top of it. Node architecture with publishers, subscribers, and service/client interfaces using custom message and service types, a status hub validating state, position, and battery requests, and a log monitor. ROS 2 Base is installed on a headless Raspberry Pi that I manage over SSH from a Linux server. Next: linking the Pi to an STM32, ultrasonic obstacle avoidance, motor control, a KiCad PCB, and a 3D printed enclosure.',
-    tags: ['ROS 2', 'C++', 'Raspberry Pi', 'KiCad'],
+    desc: 'Indoor delivery robot built on ROS 2 in C++. The simulated robot (URDF/xacro with differential drive, lidar, and IMU) drives in a custom Gazebo world, maps the room with slam_toolbox, and navigates to goals on its own with Nav2. A status hub and log monitor track state, position, and battery through custom messages and services. The physical build is now underway.',
+    tags: ['ROS 2', 'C++', 'Gazebo', 'Nav2', 'SLAM', 'Raspberry Pi', 'micro-ROS'],
+    link: 'https://github.com/cyrusyong/delivery_primp',
+    // Optional extras: a demo video and a progress checklist. Cards with these span the full row.
+    video: { src: '/assets/roboprimp_nav2.mp4', poster: '/assets/roboprimp_nav2_poster.jpg', caption: 'Nav2 driving the robot to a goal in simulation (RViz left, Gazebo right)' },
+    progress: [
+      { done: true, text: 'Status hub and log monitor nodes with custom messages and services' },
+      { done: true, text: 'Robot model in URDF/xacro: differential drive, lidar, IMU' },
+      { done: true, text: 'Custom Gazebo world and ROS–Gazebo bridge (cmd_vel, odom, IMU, scan, TF)' },
+      { done: true, text: 'Mapped the room with slam_toolbox while driving by keyboard teleop' },
+      { done: true, text: 'Autonomous navigation to goals with Nav2 on the saved map' },
+      { done: false, text: 'Hardware bring up: Raspberry Pi 3B+ running ROS 2 (set up over SSH), STM32 Nucleo with micro-ROS for motors and encoders' },
+      { done: false, label: 'next', text: 'RPLIDAR C1 on the real robot, reusing the SLAM and Nav2 setup' },
+      { done: false, label: 'next', text: 'Delivery behavior tying status and battery into Nav2 goals' },
+    ],
   },
   {
     title: 'STM32 Temp Data Logger',
@@ -254,7 +267,7 @@ export const roadmap = [
   {
     status: 'in-progress',
     title: 'Robotics with ROS 2',
-    desc: 'Building an autonomous delivery robot in C++ on ROS 2, with custom messages and services, sensor-driven obstacle avoidance, motor control, and a custom PCB and enclosure.',
+    desc: 'Building an autonomous delivery robot in C++ on ROS 2. SLAM mapping and Nav2 autonomous navigation work in Gazebo simulation; next is bringing it up on real hardware with a Raspberry Pi and an STM32 running micro-ROS.',
   },
   {
     status: 'next',

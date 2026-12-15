@@ -299,19 +299,76 @@ export default function Projects() {
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14,
         }}>
-          {moreProjects.map(({ title, date, desc, tags }) => (
+          {moreProjects.map(({ title, date, desc, tags, link, video, progress }) => {
+            const wide = Boolean(video || progress)
+            return (
             <div key={title} style={{
               border: '1px solid #e2d4ba', background: '#f5eddd', borderRadius: 12, padding: '18px 20px',
+              gridColumn: wide ? '1 / -1' : undefined,
             }}>
-              <span style={{ fontFamily: "'Bitter', serif", fontWeight: 700, fontSize: 17, color: '#4a3b30' }}>
-                {title}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <span style={{ fontFamily: "'Bitter', serif", fontWeight: 700, fontSize: 17, color: '#4a3b30' }}>
+                  {title}
+                </span>
+                {link && (
+                  <a href={link} target="_blank" rel="noopener noreferrer"
+                    style={{ fontWeight: 700, fontSize: 13, color: 'var(--acc, #c05f2c)', textDecoration: 'none' }}>
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
               <div style={{ fontWeight: 700, fontSize: 13, color: '#a76f2b', margin: '5px 0 9px' }}>{date}</div>
-              <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.55, color: '#4a3b30' }}>{desc}</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {tags.map(t => <Chip key={t} label={t} small />)}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 28px' }}>
+                <div style={{ flex: wide ? '1 1 320px' : '1 1 auto', minWidth: 0 }}>
+                  <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.55, color: '#4a3b30' }}>{desc}</p>
+                  {progress && (
+                    <div style={{ margin: '0 0 14px' }}>
+                      <div style={{
+                        fontFamily: "'Nunito Sans', sans-serif", fontWeight: 800, fontSize: 11,
+                        letterSpacing: '1px', textTransform: 'uppercase', color: '#b09a7d', marginBottom: 8,
+                      }}>
+                        Progress · {progress.filter(p => p.done).length} of {progress.length} milestones
+                      </div>
+                      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        {progress.map(({ done, text, label = 'in progress' }) => (
+                          <li key={text} style={{ display: 'flex', gap: 9, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.45, color: done ? '#4a3b30' : '#7a6858' }}>
+                            <span style={{
+                              flexShrink: 0, width: 16, height: 16, marginTop: 1, borderRadius: 4,
+                              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                              fontSize: 11, fontWeight: 800,
+                              background: done ? 'var(--acc, #c05f2c)' : 'transparent',
+                              border: done ? '1.5px solid var(--acc, #c05f2c)' : '1.5px dashed #cbb692',
+                              color: '#fbf6ec',
+                            }}>{done ? '✓' : ''}</span>
+                            <span>{text}{!done && <em style={{ color: '#a76f2b', fontStyle: 'normal', fontWeight: 700 }}> · {label}</em>}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {tags.map(t => <Chip key={t} label={t} small />)}
+                  </div>
+                </div>
+                {video && (
+                  <figure style={{ flex: '1 1 320px', margin: 0, minWidth: 0 }}>
+                    <div style={{ border: '1px solid #dccbb0', borderRadius: 10, overflow: 'hidden', background: '#f5eddd' }}>
+                      <video
+                        src={video.src}
+                        poster={video.poster}
+                        autoPlay muted loop playsInline controls preload="metadata"
+                        style={{ width: '100%', display: 'block' }}
+                      />
+                    </div>
+                    {video.caption && (
+                      <figcaption style={{ fontSize: 13, color: '#7a6858', marginTop: 6 }}>{video.caption}</figcaption>
+                    )}
+                  </figure>
+                )}
               </div>
             </div>
+            )
+          })}
           ))}
         </div>
 
